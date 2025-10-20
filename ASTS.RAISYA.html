@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Program Hak Pilih</title>
+</head>
+<body>
+  <h2>Program Hak Pilih Sederhana</h2>
+
+  <script>
+let jumlahPeserta = prompt("Masukkan jumlah peserta:");
+for (let i = 1; i <= jumlahPeserta; i++) {
+  let nama = prompt("Masukkan nama peserta ke-" + i + ":");
+  let usia = prompt("Masukkan usia " + nama + ":");
+  let statusMenikah = prompt("Apakah sudah menikah? (ya/tidak):");
+
+  let hasil = "";
+
+  if (usia <= 15) {
+    hasil = "tidak dapat hak pilih";
+  } else if (usia <= 17) {
+    if (statusMenikah === "ya") {
+      hasil = "dapat hak pilih";
+    } else {
+      hasil = "tidak dapat hak pilih";
+    }
+  } else {
+    hasil = "dapat hak pilih";
+  }
+
+  document.write(
+    i + ". " + nama + " (" + usia + " tahun, " +
+    (statusMenikah === "ya" ? "sudah menikah" : "belum menikah") +
+    ") → <b>" + hasil + "</b><br>"
+  );
+}
+  </script>
+</body>
+</html>
+
+
